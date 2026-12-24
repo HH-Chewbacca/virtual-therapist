@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual therapist</title>
+<meta name="description" content="Shake your phone for a diagnosis, as issued by the wife over breakfast. For amusement only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: one prescription slip, centred column, max 30rem; the red stamp is the only loud thing */
+  --paper:#dcebdc; --slip:#eef6ec; --ink:#16302a; --rule:#7fa58f; --label:#3f6b58; --stamp:#b3261e;
+  --form:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --typed:"Courier Prime","Courier New",Courier,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--typed);font-size:17px;line-height:1.45;padding:20px 16px 32px}
+main{max-width:30rem;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--stamp);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:3px double var(--ink);padding-bottom:8px}
+.head h1{font-family:var(--form);font-weight:700;font-size:2.3rem;line-height:1;margin:0;text-transform:uppercase;letter-spacing:.02em}
+.head p{font-family:var(--form);font-weight:500;font-size:.95rem;margin:0;text-align:right;text-transform:uppercase;letter-spacing:.08em;color:var(--label)}
+</style>
+<header class="head">
+  <h1>Virtual therapist</h1>
+  <p>Kitchen table clinic<br>Form VT/1</p>
+</header>
+
+<style>
+.slip{position:relative;background:var(--slip);border:1.5px solid var(--ink);padding:16px 16px 20px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.slip.shaking{animation:rattle .45s linear}
+@keyframes rattle{0%,100%{transform:translateX(0) rotate(0)}20%{transform:translateX(-7px) rotate(-1.2deg)}40%{transform:translateX(7px) rotate(1.2deg)}60%{transform:translateX(-5px) rotate(-.8deg)}80%{transform:translateX(5px) rotate(.8deg)}}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.field{flex:1 1 9rem;min-width:0;border-bottom:1px solid var(--rule);padding-bottom:6px}
+.field.wide{flex-basis:100%}
+.field b{display:block;font-family:var(--form);font-weight:500;font-size:.82rem;text-transform:uppercase;letter-spacing:.1em;color:var(--label)}
+.field span{display:block;overflow-wrap:anywhere}
+#dx{font-weight:700;font-size:1.45rem;line-height:1.2;text-wrap:balance;padding-right:5.5rem}
+.stamp{position:absolute;top:44px;right:10px;font-family:var(--form);font-weight:700;font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;color:var(--stamp);border:3px solid var(--stamp);border-radius:6px;padding:2px 8px;transform:rotate(9deg);opacity:.82;pointer-events:none}
+.stamp.thump{animation:thump .28s ease-out}
+@keyframes thump{from{transform:rotate(9deg) scale(2.2);opacity:0}to{transform:rotate(9deg) scale(1);opacity:.82}}
+.sig{font-style:italic;text-align:right;margin:0}
+</style>
+<section class="slip" id="slip" aria-live="polite">
+  <div class="stamp" id="stamp">Diagnosed</div>
+  <div class="row">
+    <div class="field"><b>Ref</b><span id="ref">VT/0000</span></div>
+    <div class="field"><b>Patient</b><span>The husband</span></div>
+  </div>
+  <div class="row"><div class="field wide"><b>Diagnosis</b><span id="dx">Awaiting shake</span></div></div>
+  <div class="row"><div class="field wide"><b>Evidence cited</b><span id="signs">Patient is holding a phone and looking expectant.</span></div></div>
+  <div class="row">
+    <div class="field"><b>Severity</b><span id="sev">To be assessed</span></div>
+    <div class="field"><b>Prognosis</b><span id="prog">Depends who you ask</span></div>
+  </div>
+  <div class="row"><div class="field wide"><b>Treatment</b><span id="rx">Shake the phone, or tap the button below.</span></div></div>
+  <p class="sig" id="sig">Diagnosed by the wife, pending</p>
+</section>
+
+<style>
+.controls{display:flex;flex-direction:column;gap:10px}
+#go{background:var(--ink);color:var(--slip);border:0;padding:16px;font-family:var(--form);font-weight:700;font-size:1.5rem;text-transform:uppercase;letter-spacing:.08em}
+#go:active{transform:translateY(2px)}
+.minor{display:flex;gap:10px;flex-wrap:wrap}
+.minor button{flex:1 1 9rem;background:transparent;border:1.5px solid var(--ink);padding:10px;font-family:var(--form);font-weight:500;font-size:1.05rem;text-transform:uppercase;letter-spacing:.06em}
+#status{margin:0;font-size:.9rem;min-height:1.4em}
+.small{margin:0;font-size:.8rem;color:var(--label);border-top:1px solid var(--rule);padding-top:10px}
+</style>
+<section class="controls">
+  <button id="go" type="button">Diagnose me</button>
+  <div class="minor">
+    <button id="shakeBtn" type="button">Turn on shake</button>
+    <button id="copyBtn" type="button">Copy diagnosis</button>
+  </div>
+  <p id="status" role="status">Tap for a diagnosis. Turn on shake to get one by shaking the phone.</p>
+  <p class="small">For amusement only. The labels are real, the evidence would not survive a first year seminar, and nothing here is a diagnosis of anyone.</p>
+</section>
+
+</main>
+<script>
+const CASES = [
+ ["Narcissistic personality disorder","Caught checking his reflection in the microwave door. Told a story in which he was right.","Twenty minutes a day of asking other people about themselves."],
+ ["Narcissistic personality disorder","Chose the restaurant, the route and the playlist. Believes this was a group decision.","Let someone else pick. Say nothing about what they pick."],
+ ["ADHD, inattentive presentation","Went upstairs for a phone charger. Came down forty minutes later having re-grouted the shower.","Write the errand on his hand before he leaves the room."],
+ ["ADHD, combined presentation","Has 147 browser tabs open and a half-built shelf in the hall. Started a third thing while she was mid-sentence.","One job at a time, with a witness."],
+ ["Time blindness","Said he was five minutes away. Was still in the bath.","A clock in every room and a wife who leaves without him."],
+ ["Executive dysfunction","Has been meaning to ring the dentist since March. Reorganised the garage instead.","She dials, he talks."],
+ ["Hyperfocus","Did not hear the fire alarm, the doorbell or his own name while watching a video about bridges.","Tap firmly on the shoulder. Stand clear."],
+ ["Autism spectrum condition","Loads the dishwasher by a system. Reloads it after anyone else has had a go.","None. The system is better and everyone knows it."],
+ ["Autism spectrum condition","Asked if he liked her friend's new haircut. Answered the question.","Supervised practice of the phrase it really suits you."],
+ ["Asperger's","Explained the full history of the Northern line to a dinner guest who had asked where the loo was.","A pub quiz team, urgently. Label is retired, she still uses it."],
+ ["Asperger's","Has eaten the same lunch since 2011 and can see no reason to review this.","Introduce a new sandwich gradually, starting with the bread."],
+ ["Sensory processing sensitivity","Cut the labels out of every shirt. Cannot be in the room while someone eats an apple.","Softer shirts. Quieter fruit."],
+ ["Obsessive-compulsive personality disorder","Corrected the alignment of the cushions. Then the alignment of her explanation.","One deliberately wonky picture frame, left for a week."],
+ ["Perfectionism","Reversed into the parking bay four times to sit dead centre. Passengers aged visibly.","Park once. Walk away. Do not look back."],
+ ["Oppositional defiant disorder","Told the sat-nav he knew a better way. Arrived eleven minutes later.","One full journey of doing what the lady says."],
+ ["Pathological demand avoidance","Was on his way to take the bins out until he was asked to take the bins out.","Leave the bin bag where he will trip on it and say nothing."],
+ ["Hoarding disorder","Keeps a drawer of cables for devices last seen in 2004. Describes each as useful.","Remove one SCART lead a week under observation."],
+ ["Compulsive buying disorder","Bought a tool that will pay for itself. It has been used once, to open the box of the next tool.","Hire shop leaflet, placed where he will find it."],
+ ["Gaming disorder","Said one more go at 9pm. It is now a different day.","Wife to hold the router."],
+ ["Kleptomania","Returned from a two night hotel stay with eleven small shampoos and a sewing kit.","Search the washbag at checkout."],
+ ["Histrionic personality disorder","Has a cold. Has asked whether his affairs are in order.","Lemsip, a blanket and no audience."],
+ ["Alexithymia","Asked how he felt about it. Said fine. Asked again. Said fine, but louder.","A laminated list of other feelings to choose from."],
+ ["Avoidant attachment style","Responded to we need to talk by going to check something in the shed.","Fit a second chair in the shed."],
+ ["Stonewalling","Went silent during a discussion about his mother. Began loading the dishwasher with great care.","Twenty minute break, then back to the table."],
+ ["Conflict avoidance","Agreed to host her entire family for a week because it was easier than the conversation.","Practise saying let me think about it."],
+ ["Intellectualisation","Was told she felt unheard. Replied with a spreadsheet.","Close the laptop. Nod. Make tea."],
+ ["Projection","Accused the household of losing his keys. They were in his hand.","Check own pockets before opening mouth."],
+ ["Denial","Does not snore. Was only resting his eyes. The neighbours disagree.","Play him the recording."],
+ ["Regression","Fifty something years old. Spent the afternoon making engine noises at a drone.","None needed. He seems happy."],
+ ["Grandiosity","Described a ten minute DIY job. Made four trips to the hardware shop and one to A&E.","A tradesman's number, kept on the fridge."],
+ ["Dunning-Kruger effect","Watched one video on plumbing. Has turned the water off at the mains with confidence.","Towels, then a plumber."],
+ ["Catastrophising","Found one drip under the sink. Has priced a new house.","A bucket and a night's sleep."],
+ ["Black-and-white thinking","Declared the entire holiday ruined because the hire car was a Fiat.","List three things that were not the car."],
+ ["Emotional dysregulation","Shouted at a printer for six minutes. The printer was not plugged in.","Step away from the printer."],
+ ["Low frustration tolerance","Abandoned flat-pack wardrobe at step three. Blamed Sweden.","Read step three again, out loud, slowly."],
+ ["Rejection sensitivity","Nobody laughed at the pun. Has been quiet since Tuesday.","One pity laugh, administered promptly."],
+ ["Passive-aggressive behaviour","Said no, no, it's fine, I'll do it, in a tone that could strip paint.","Say the actual sentence, in words."],
+ ["Emotional unavailability","Watched the saddest film ever made. Commented on the continuity errors.","Sit through the credits. Hold a hand."],
+ ["Object permanence deficit","Cannot find the butter. The butter is in the fridge, at the front, where it lives.","Move things. Look behind other things."],
+ ["Machiavellianism","Offered round the biscuits in an order that left him the last chocolate one.","Wife offers the tin in future."]
+];
+const SEV = ["Mild","Moderate","Severe","Textbook case","Advanced","Worse at weekends","Flares up near in-laws","Acute after 9pm"];
+const PROG = ["Guarded","Poor without supervision","Good, with biscuits","Lifelong but manageable","Excellent, if left alone","Likely to spread to the children","Will deny everything","Improves on holiday"];
+const SIGN = ["over breakfast","from the passenger seat","during the adverts","in the queue at the garden centre","before he had finished the sentence","in front of his mother","while he was still talking","at a dinner party"];
+
+const $ = id => document.getElementById(id);
+const pick = a => a[Math.floor(Math.random()*a.length)];
+let deck = [], last = 0, current = null;
+
+function diagnose(){
+  const now = Date.now();
+  if (now - last < 900) return;
+  last = now;
+  if (!deck.length) deck = CASES.map((_,i)=>i).sort(()=>Math.random()-.5);
+  const c = CASES[deck.pop()];
+  current = {dx:c[0], signs:c[1], rx:c[2], sev:pick(SEV), prog:pick(PROG)};
+  $("ref").textContent = "VT/" + String(Math.floor(1000+Math.random()*9000));
+  $("dx").textContent = current.dx;
+  $("signs").textContent = current.signs;
+  $("sev").textContent = current.sev;
+  $("prog").textContent = current.prog;
+  $("rx").textContent = current.rx;
+  $("sig").textContent = "Diagnosed by the wife, " + pick(SIGN);
+  $("go").textContent = "Another opinion";
+  for (const [el,cls] of [[$("slip"),"shaking"],[$("stamp"),"thump"]]){
+    el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
+  }
+  try { navigator.vibrate && navigator.vibrate(60); } catch(e){}
+}
+$("go").addEventListener("click", diagnose);
+
+$("copyBtn").addEventListener("click", async () => {
+  if (!current){ $("status").textContent = "Get a diagnosis first, then copy it."; return; }
+  const t = "Diagnosis: " + current.dx + "\nEvidence cited: " + current.signs + "\nSeverity: " + current.sev + "\nPrognosis: " + current.prog + "\nTreatment: " + current.rx;
+  try { await navigator.clipboard.writeText(t); $("status").textContent = "Copied. Paste it to whoever needs to know."; }
+  catch(e){ $("status").textContent = "Copying is blocked here. Take a screenshot instead."; }
+});
+
+/* Shake: needs the motion capability and, on iPhone, a tap to grant access */
+let perms = null, permState = null, listening = false, heard = false, prev = null, hits = [];
+(async () => {
+  try {
+    perms = await window.claude?.use?.("permissions");
+    if (perms) permState = await perms.state("motion");
+    if (permState === "unavailable") noShake();
+  } catch(e){}
+})();
+
+function noShake(){
+  $("shakeBtn").hidden = true;
+  $("status").textContent = "Shaking is not available in this view, so tap the button. Motion access was refused or this device has no motion sensor.";
+}
+function onMotion(e){
+  heard = true;
+  const a = e.accelerationIncludingGravity; if (!a || a.x == null) return;
+  if (prev){
+    const d = Math.abs(a.x-prev.x)+Math.abs(a.y-prev.y)+Math.abs(a.z-prev.z);
+    if (d > 22){
+      const t = Date.now(); hits = hits.filter(h => t-h < 700); hits.push(t);
+      if (hits.length >= 2){ hits = []; diagnose(); }
+    }
+  }
+  prev = {x:a.x,y:a.y,z:a.z};
+}
+function listen(){
+  if (listening) return; listening = true;
+  window.addEventListener("devicemotion", onMotion);
+  $("status").textContent = "Checking for movement.";
+  setTimeout(() => {
+    if (heard){ $("shakeBtn").hidden = true; $("status").textContent = "Shake is on. Give the phone a good shake."; }
+    else { window.removeEventListener("devicemotion", onMotion); listening = false; noShake(); }
+  }, 1500);
+}
+$("shakeBtn").addEventListener("click", async () => {
+  try {
+    if (perms && permState !== "granted"){
+      const r = await perms.request(["motion"]);   // allowing reloads the page
+      permState = await perms.state("motion");
+      if (permState === "unavailable" || permState === "denied"){ noShake(); return; }
+    }
+    if (typeof DeviceMotionEvent === "undefined"){ noShake(); return; }
+    if (typeof DeviceMotionEvent.requestPermission === "function"){
+      const res = await DeviceMotionEvent.requestPermission();
+      if (res !== "granted"){ noShake(); return; }
+    }
+    listen();
+  } catch(e){ noShake(); }
+});
+</script>
+</body>
+</html>
