@@ -90,46 +90,294 @@ button:focus-visible{outline:3px solid var(--stamp);outline-offset:3px}
 </main>
 <script>
 const CASES = [
- ["Narcissistic personality disorder","Caught checking his reflection in the microwave door. Told a story in which he was right.","Twenty minutes a day of asking other people about themselves."],
- ["Narcissistic personality disorder","Chose the restaurant, the route and the playlist. Believes this was a group decision.","Let someone else pick. Say nothing about what they pick."],
- ["ADHD, inattentive presentation","Went upstairs for a phone charger. Came down forty minutes later having re-grouted the shower.","Write the errand on his hand before he leaves the room."],
- ["ADHD, combined presentation","Has 147 browser tabs open and a half-built shelf in the hall. Started a third thing while she was mid-sentence.","One job at a time, with a witness."],
- ["Time blindness","Said he was five minutes away. Was still in the bath.","A clock in every room and a wife who leaves without him."],
- ["Executive dysfunction","Has been meaning to ring the dentist since March. Reorganised the garage instead.","She dials, he talks."],
- ["Hyperfocus","Did not hear the fire alarm, the doorbell or his own name while watching a video about bridges.","Tap firmly on the shoulder. Stand clear."],
- ["Autism spectrum condition","Loads the dishwasher by a system. Reloads it after anyone else has had a go.","None. The system is better and everyone knows it."],
- ["Autism spectrum condition","Asked if he liked her friend's new haircut. Answered the question.","Supervised practice of the phrase it really suits you."],
- ["Asperger's","Explained the full history of the Northern line to a dinner guest who had asked where the loo was.","A pub quiz team, urgently. Label is retired, she still uses it."],
- ["Asperger's","Has eaten the same lunch since 2011 and can see no reason to review this.","Introduce a new sandwich gradually, starting with the bread."],
- ["Sensory processing sensitivity","Cut the labels out of every shirt. Cannot be in the room while someone eats an apple.","Softer shirts. Quieter fruit."],
- ["Obsessive-compulsive personality disorder","Corrected the alignment of the cushions. Then the alignment of her explanation.","One deliberately wonky picture frame, left for a week."],
- ["Perfectionism","Reversed into the parking bay four times to sit dead centre. Passengers aged visibly.","Park once. Walk away. Do not look back."],
- ["Oppositional defiant disorder","Told the sat-nav he knew a better way. Arrived eleven minutes later.","One full journey of doing what the lady says."],
- ["Pathological demand avoidance","Was on his way to take the bins out until he was asked to take the bins out.","Leave the bin bag where he will trip on it and say nothing."],
- ["Hoarding disorder","Keeps a drawer of cables for devices last seen in 2004. Describes each as useful.","Remove one SCART lead a week under observation."],
- ["Compulsive buying disorder","Bought a tool that will pay for itself. It has been used once, to open the box of the next tool.","Hire shop leaflet, placed where he will find it."],
- ["Gaming disorder","Said one more go at 9pm. It is now a different day.","Wife to hold the router."],
- ["Kleptomania","Returned from a two night hotel stay with eleven small shampoos and a sewing kit.","Search the washbag at checkout."],
- ["Histrionic personality disorder","Has a cold. Has asked whether his affairs are in order.","Lemsip, a blanket and no audience."],
- ["Alexithymia","Asked how he felt about it. Said fine. Asked again. Said fine, but louder.","A laminated list of other feelings to choose from."],
- ["Avoidant attachment style","Responded to we need to talk by going to check something in the shed.","Fit a second chair in the shed."],
- ["Stonewalling","Went silent during a discussion about his mother. Began loading the dishwasher with great care.","Twenty minute break, then back to the table."],
- ["Conflict avoidance","Agreed to host her entire family for a week because it was easier than the conversation.","Practise saying let me think about it."],
- ["Intellectualisation","Was told she felt unheard. Replied with a spreadsheet.","Close the laptop. Nod. Make tea."],
- ["Projection","Accused the household of losing his keys. They were in his hand.","Check own pockets before opening mouth."],
- ["Denial","Does not snore. Was only resting his eyes. The neighbours disagree.","Play him the recording."],
- ["Regression","Fifty something years old. Spent the afternoon making engine noises at a drone.","None needed. He seems happy."],
- ["Grandiosity","Described a ten minute DIY job. Made four trips to the hardware shop and one to A&E.","A tradesman's number, kept on the fridge."],
- ["Dunning-Kruger effect","Watched one video on plumbing. Has turned the water off at the mains with confidence.","Towels, then a plumber."],
- ["Catastrophising","Found one drip under the sink. Has priced a new house.","A bucket and a night's sleep."],
- ["Black-and-white thinking","Declared the entire holiday ruined because the hire car was a Fiat.","List three things that were not the car."],
- ["Emotional dysregulation","Shouted at a printer for six minutes. The printer was not plugged in.","Step away from the printer."],
- ["Low frustration tolerance","Abandoned flat-pack wardrobe at step three. Blamed Sweden.","Read step three again, out loud, slowly."],
- ["Rejection sensitivity","Nobody laughed at the pun. Has been quiet since Tuesday.","One pity laugh, administered promptly."],
- ["Passive-aggressive behaviour","Said no, no, it's fine, I'll do it, in a tone that could strip paint.","Say the actual sentence, in words."],
- ["Emotional unavailability","Watched the saddest film ever made. Commented on the continuity errors.","Sit through the credits. Hold a hand."],
- ["Object permanence deficit","Cannot find the butter. The butter is in the fridge, at the front, where it lives.","Move things. Look behind other things."],
- ["Machiavellianism","Offered round the biscuits in an order that left him the last chocolate one.","Wife offers the tin in future."]
+ ["Narcissistic personality disorder",[
+  "Caught checking his reflection in the microwave door. Twice.",
+  "Told a story about her promotion in which he was the hero.",
+  "Chose the restaurant, the route and the playlist. Recalls this as a group decision.",
+  "Asked how her day was, then answered for her.",
+  "Framed his own five-a-side certificate and hung it in the hall."],[
+  "Twenty minutes a day of asking other people about themselves.",
+  "Let someone else choose. Say nothing about the choice.",
+  "One whole anecdote in which he is not the main character."]],
+ ["ADHD",[
+  "Went upstairs for a phone charger. Came down forty minutes later having re-grouted the shower.",
+  "Has 147 browser tabs open. Needs all of them.",
+  "Started a third job while she was mid-sentence about the first.",
+  "Put the kettle on four times this morning. Has not yet had tea.",
+  "Found his keys in the fridge and the milk in the hall."],[
+  "Write the errand on his hand before he leaves the room.",
+  "One job at a time, with a witness.",
+  "A whiteboard, and someone else in charge of the pen."]],
+ ["Time blindness",[
+  "Said he was five minutes away. Was still in the bath.",
+  "Believes every journey in London takes twenty minutes.",
+  "Started descaling the kettle as the taxi pulled up.",
+  "Just popped into the shed. Emerged at dusk.",
+  "Thinks the film starts when the adverts end, and that the adverts last an hour."],[
+  "A clock in every room and a wife who leaves without him.",
+  "Tell him everything starts half an hour earlier.",
+  "Alarms. Several. With labels."]],
+ ["Executive dysfunction",[
+  "Has been meaning to ring the dentist since March.",
+  "Reorganised the garage to avoid filling in one form.",
+  "The parcel to return has lived by the front door long enough to get post of its own.",
+  "Wrote a to-do list. Item one is find yesterday's to-do list.",
+  "Opened the letter, read the letter, put the letter back in the envelope."],[
+  "She dials, he talks.",
+  "Do the first two minutes of it, now, standing up.",
+  "One task on a sticky note, stuck to the kettle."]],
+ ["Hyperfocus",[
+  "Did not hear the fire alarm, the doorbell or his own name during a video about bridges.",
+  "Missed dinner. Was aligning a spreadsheet.",
+  "Has been untangling one set of fairy lights since November.",
+  "Looked up briefly at 2am to ask what day it was.",
+  "Read the entire history of a font instead of sending the email."],[
+  "Tap firmly on the shoulder. Stand clear.",
+  "Meals to be delivered to the desk on a tray.",
+  "A timer, set by someone else, hidden."]],
+ ["Autism spectrum condition",[
+  "Loads the dishwasher by a system. Reloads it after anyone else has had a go.",
+  "Asked if he liked her friend's new haircut. Answered the question.",
+  "Told to make himself at home. Took his shoes off and rearranged their cutlery drawer.",
+  "Was told the party started at seven. Arrived at seven. Was first by an hour.",
+  "Asked whether her bum looked big in this. Requested clarification of the criteria."],[
+  "None. The system is better and everyone knows it.",
+  "Supervised practice of the phrase it really suits you.",
+  "Agree in advance which questions are not really questions."]],
+ ["Asperger's",[
+  "Explained the full history of the Northern line to a guest who had asked where the loo was.",
+  "Has eaten the same lunch since 2011 and sees no reason to review this.",
+  "Corrected the quizmaster. Was right. Was not thanked.",
+  "Knows the model number of every boiler they have ever owned.",
+  "Brought a laminated itinerary to a relaxing weekend away."],[
+  "A pub quiz team, urgently.",
+  "Introduce a new sandwich gradually, starting with the bread.",
+  "The label is retired. She still uses it. Take it up with her."]],
+ ["Sensory processing sensitivity",[
+  "Cut the labels out of every shirt he owns.",
+  "Cannot be in the room while someone eats an apple.",
+  "Can hear a phone charger humming from the landing.",
+  "Rejected a jumper on the grounds that it felt like a Tuesday.",
+  "Left the restaurant because of the lighting. And the chairs. And the music."],[
+  "Softer shirts. Quieter fruit.",
+  "Let him pick the table.",
+  "Noise-cancelling headphones, to be removed when spoken to."]],
+ ["Obsessive-compulsive personality disorder",[
+  "Corrected the alignment of the cushions. Then the alignment of her explanation.",
+  "Has a correct way to fold a carrier bag and will demonstrate.",
+  "Re-hung the washing she had hung, by sock length.",
+  "Keeps the remote controls parallel and can tell when one has been moved.",
+  "Drew up a rota for the rota."],[
+  "One deliberately wonky picture frame, left for a week.",
+  "Let the cushion be.",
+  "Watch someone else stack the shelves without speaking."]],
+ ["Oppositional defiant disorder",[
+  "Told the sat-nav he knew a better way. Arrived eleven minutes later.",
+  "The sign said wet paint. He has a blue finger.",
+  "Was advised to take a coat. Is now cold and will not discuss it.",
+  "Refused to read the instructions on principle. The principle is unclear.",
+  "Was told the queue was over there. Formed his own."],[
+  "One full journey of doing what the lady says.",
+  "Suggest the opposite of what is wanted.",
+  "Let the weather make the argument."]],
+ ["Pathological demand avoidance",[
+  "Was on his way to take the bins out until asked to take the bins out.",
+  "Planned to mow the lawn today. A reminder has set this back a week.",
+  "Treats the low fuel light as an opinion.",
+  "Will ring his mother, but not now that it has been mentioned.",
+  "Received a calendar invite to his own birthday. Declined."],[
+  "Leave the bin bag where he will trip on it and say nothing.",
+  "Mention it once, to the dog, within earshot.",
+  "Let him believe it was his idea."]],
+ ["Hoarding disorder",[
+  "Keeps a drawer of cables for devices last seen in 2004.",
+  "Owns eleven margarine tubs of assorted screws. None fit anything.",
+  "Has kept the box for every appliance in case it goes back. Some of the appliances have gone.",
+  "Is saving a length of wood because it is a good bit of wood.",
+  "The loft contains three dead printers, held for parts."],[
+  "Remove one SCART lead a week under observation.",
+  "One in, one out, enforced at the shed door.",
+  "A skip, hired while he is at work."]],
+ ["Compulsive buying disorder",[
+  "Bought a tool that will pay for itself. It has been used once, to open the box of the next tool.",
+  "Went for milk. Came home with a pressure washer and no milk.",
+  "Parcels now arrive addressed to the neighbour to avoid questions.",
+  "Owns four torches described as tactical.",
+  "Says it was on offer as though that were a defence."],[
+  "Hire shop leaflet, placed where he will find it.",
+  "Twenty-four hours in the basket before buying.",
+  "Chaperoned visits to the middle aisle only."]],
+ ["Gaming disorder",[
+  "Said one more go at 9pm. It is now a different day.",
+  "Cannot pause it because it is online. It is always online.",
+  "Refers to strangers in headsets as the lads.",
+  "Missed the start of dinner to finish a quest for a virtual farmer.",
+  "Described a new graphics card as an investment."],[
+  "Wife to hold the router.",
+  "One real-world achievement a day, however small.",
+  "Controller to be surrendered at the dinner table."]],
+ ["Kleptomania",[
+  "Returned from two nights in a hotel with eleven small shampoos and a sewing kit.",
+  "Has a drawer of pens from banks, vets and one funeral director.",
+  "Pockets sugar sachets, in case.",
+  "Every pint glass in the cupboard has a pub's name on it.",
+  "Came back from the neighbours' with their secateurs. Again."],[
+  "Search the washbag at checkout.",
+  "An annual amnesty for borrowed tools.",
+  "Pat him down at the pub door."]],
+ ["Histrionic personality disorder",[
+  "Has a cold. Has asked whether his affairs are in order.",
+  "Stubbed a toe. The street was informed.",
+  "Sighed four times at rising volume until asked what was wrong.",
+  "Announced he would simply go without, in the manner of a man on a sinking ship.",
+  "Got a splinter. Requested the big plasters."],[
+  "Lemsip, a blanket and no audience.",
+  "Acknowledge once, briefly, then leave the room.",
+  "A small bell, later confiscated."]],
+ ["Alexithymia",[
+  "Asked how he felt about it. Said fine. Asked again. Said fine, but louder.",
+  "Described his father's speech at the wedding as quite long.",
+  "When asked what was wrong, reported that he might be hungry.",
+  "Rated the birth of his child as a good day, on balance.",
+  "Says he is not angry in a voice that rattles the cutlery."],[
+  "A laminated list of other feelings to choose from.",
+  "Multiple choice, not open questions.",
+  "Ask again after a sandwich."]],
+ ["Avoidant attachment style",[
+  "Responded to we need to talk by going to check something in the shed.",
+  "Needed the loo at the exact moment feelings came up.",
+  "Signs birthday cards with his full name.",
+  "Suddenly had to defrost the freezer during the anniversary dinner.",
+  "Says love you too in the tone of a man confirming a delivery slot."],[
+  "Fit a second chair in the shed.",
+  "Talk in the car, where he cannot leave.",
+  "Hold the hand for ten seconds longer than is comfortable."]],
+ ["Stonewalling",[
+  "Went silent during a discussion about his mother. Began loading the dishwasher with great care.",
+  "Answered three consecutive questions with a shrug.",
+  "Turned the radio up by one notch per question.",
+  "Developed a sudden and deep interest in his phone.",
+  "Replied mm to something that was not a yes or no question."],[
+  "Twenty minute break, then back to the table.",
+  "Full sentences, minimum of two.",
+  "Phone in the fruit bowl until it is sorted."]],
+ ["Conflict avoidance",[
+  "Agreed to host her entire family for a week because it was easier than the conversation.",
+  "Ate the wrong meal rather than tell the waiter.",
+  "Has been called Paul by the neighbour for six years and now answers to it.",
+  "Paid for a haircut he hated, and tipped.",
+  "Said whatever you think so often that they now own a conservatory."],[
+  "Practise saying let me think about it.",
+  "Send one dish back, as homework.",
+  "Tell the neighbour. Today."]],
+ ["Intellectualisation",[
+  "Was told she felt unheard. Replied with a spreadsheet.",
+  "Responded to her tears with three options and a recommended one.",
+  "Explained the evolutionary purpose of jealousy while being jealous.",
+  "Drew a diagram of the argument.",
+  "Asked her to define what she meant by fine."],[
+  "Close the laptop. Nod. Make tea.",
+  "No bullet points after 8pm.",
+  "Say that sounds hard, and then stop talking."]],
+ ["Projection",[
+  "Accused the household of losing his keys. They were in his hand.",
+  "Told her she was getting tetchy, tetchily.",
+  "Complained nobody else changes the loo roll, standing next to the empty one he left.",
+  "Says the dog is sulking. The dog is fine.",
+  "Asked who had left the lights on, from the only room with the lights on."],[
+  "Check own pockets before opening mouth.",
+  "Swap the word you for I and try the sentence again.",
+  "Ask the dog for its side."]],
+ ["Denial",[
+  "Does not snore. Was only resting his eyes. The neighbours disagree.",
+  "Is not lost. Is taking the scenic route, through an industrial estate.",
+  "Those trousers shrank in the wash. All of them.",
+  "Does not need glasses. Reads menus at arm's length by torchlight.",
+  "The noise from the car has always been there."],[
+  "Play him the recording.",
+  "An optician, booked by someone else.",
+  "Ask for directions. From a person."]],
+ ["Regression",[
+  "Fifty something. Spent the afternoon making engine noises at a drone.",
+  "Went to his mother's for lunch and left his plate on the table for her.",
+  "Sulked because someone else pressed the button at the crossing.",
+  "Built the grandchild's Lego without the grandchild.",
+  "Ordered a milkshake and blew bubbles in it."],[
+  "None needed. He seems happy.",
+  "Let him press the button.",
+  "Bed by ten, with a story."]],
+ ["Dunning-Kruger effect",[
+  "Watched one video on plumbing. Turned the water off at the mains with confidence.",
+  "Described a ten minute job. Made four trips to the hardware shop and one to A&E.",
+  "Gave the electrician some pointers.",
+  "Read half an article and corrected a doctor at a barbecue.",
+  "Tells the referee on the television where he is going wrong."],[
+  "Towels, then a plumber.",
+  "A tradesman's number, kept on the fridge.",
+  "Finish the article."]],
+ ["Catastrophising",[
+  "Found one drip under the sink. Has priced a new house.",
+  "She was ten minutes late home. He had drafted the eulogy.",
+  "An unexpected letter from the bank can only mean prison.",
+  "Heard a noise from the car and started looking at bus timetables.",
+  "One brown leaf on the hedge. The garden is finished."],[
+  "A bucket and a night's sleep.",
+  "Open the letter.",
+  "Ask what the most boring explanation is, and assume that."]],
+ ["Black-and-white thinking",[
+  "Declared the entire holiday ruined because the hire car was a Fiat.",
+  "One burnt sausage. He can no longer barbecue and never could.",
+  "Either everyone takes their shoes off or there is no point having carpets.",
+  "Missed one bin day. The system has failed and must be abandoned.",
+  "The restaurant is dead to him. They had run out of the pie."],[
+  "List three things that were not the car.",
+  "Introduce the word mostly.",
+  "Order something else. Survive."]],
+ ["Emotional dysregulation",[
+  "Shouted at a printer for six minutes. The printer was not plugged in.",
+  "Left a self-checkout mid-transaction on a point of principle.",
+  "Abandoned a flat-pack wardrobe at step three and blamed Sweden.",
+  "Had words with a roundabout.",
+  "Wept at an advert for a building society. Furious about it."],[
+  "Step away from the printer.",
+  "Count to ten. Then twenty. Then go for a walk.",
+  "Read step three again, out loud, slowly."]],
+ ["Rejection sensitivity",[
+  "Nobody laughed at the pun. Has been quiet since Tuesday.",
+  "She said the pasta was nice. He heard only nice.",
+  "Went unanswered in the family group chat for nine minutes and has left the group.",
+  "The dog went to sit with her instead.",
+  "Nobody commented on the lawn stripes."],[
+  "One pity laugh, administered promptly.",
+  "Admire the lawn, specifically and out loud.",
+  "Bribe the dog."]],
+ ["Passive-aggressive behaviour",[
+  "Said no, no, it's fine, I'll do it, in a tone that could strip paint.",
+  "Washed up very loudly.",
+  "Left the empty jar on the counter as an exhibit.",
+  "Observed that it must be nice to have a lie-in.",
+  "Mowed the lawn at 8am the morning after the argument."],[
+  "Say the actual sentence, in words.",
+  "Wash up at normal volume.",
+  "Ask for the thing directly and see what happens."]],
+ ["Object permanence deficit",[
+  "Cannot find the butter. It is in the fridge, at the front, where it lives.",
+  "Believes that items placed in a drawer cease to exist.",
+  "Reported the scissors stolen. They were in the scissors place.",
+  "Rang his own phone to find it. It was in his other hand.",
+  "Bought a third tape measure. The first two were under the fourth."],[
+  "Move things. Look behind other things.",
+  "Ask before declaring it lost.",
+  "Clear tubs, clearly labelled."]],
+ ["Machiavellianism",[
+  "Offered the biscuits round in an order that left him the last chocolate one.",
+  "Volunteered to drive so he would not have to talk to her cousin.",
+  "Is deliberately bad at ironing.",
+  "Suggested she pick the film, from a shortlist of his three.",
+  "Let her win the argument about curtains, to bank it for the one about the shed."],[
+  "Wife offers the tin in future.",
+  "Ironing lessons, with an assessment.",
+  "An open shortlist, independently audited."]]
 ];
 const SEV = ["Mild","Moderate","Severe","Textbook case","Advanced","Worse at weekends","Flares up near in-laws","Acute after 9pm"];
 const PROG = ["Guarded","Poor without supervision","Good, with biscuits","Lifelong but manageable","Excellent, if left alone","Likely to spread to the children","Will deny everything","Improves on holiday"];
@@ -137,15 +385,30 @@ const SIGN = ["over breakfast","from the passenger seat","during the adverts","i
 
 const $ = id => document.getElementById(id);
 const pick = a => a[Math.floor(Math.random()*a.length)];
-let deck = [], last = 0, current = null;
+let last = 0, current = null;
+/* Decks: no diagnosis repeats until all have come up, and no evidence line repeats until all five have. Remembered between visits. */
+const KEY = "vt-decks-v2";
+let st = {d:[], e:{}, r:{}, p:-1};
+try { const j = JSON.parse(localStorage.getItem(KEY)); if (j && j.d && j.e && j.r) st = j; } catch(e){}
+const shuffled = n => { const a = [...Array(n).keys()]; for (let i=n-1;i>0;i--){ const k=Math.floor(Math.random()*(i+1)); [a[i],a[k]]=[a[k],a[i]]; } return a; };
+function draw(pool, key, n){
+  let a = pool[key];
+  if (!Array.isArray(a) || !a.length || a.some(v => !(v >= 0 && v < n))) a = shuffled(n);
+  const v = a.pop(); pool[key] = a; return v;
+}
 
 function diagnose(){
   const now = Date.now();
   if (now - last < 900) return;
   last = now;
-  if (!deck.length) deck = CASES.map((_,i)=>i).sort(()=>Math.random()-.5);
-  const c = CASES[deck.pop()];
-  current = {dx:c[0], signs:c[1], rx:c[2], sev:pick(SEV), prog:pick(PROG)};
+  if (!Array.isArray(st.d) || !st.d.length || st.d.some(v => !(v >= 0 && v < CASES.length))){
+    st.d = shuffled(CASES.length);
+    if (st.d.length > 1 && st.d[st.d.length-1] === st.p) st.d.unshift(st.d.pop());
+  }
+  const i = st.d.pop(); st.p = i;
+  const c = CASES[i];
+  current = {dx:c[0], signs:c[1][draw(st.e, i, c[1].length)], rx:c[2][draw(st.r, i, c[2].length)], sev:pick(SEV), prog:pick(PROG)};
+  try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){}
   $("ref").textContent = "VT/" + String(Math.floor(1000+Math.random()*9000));
   $("dx").textContent = current.dx;
   $("signs").textContent = current.signs;
