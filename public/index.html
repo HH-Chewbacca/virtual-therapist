@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -45,15 +45,15 @@ button:focus-visible{outline:3px solid var(--stamp);outline-offset:3px}
 .field{flex:1 1 9rem;min-width:0;border-bottom:1px solid var(--rule);padding-bottom:6px}
 .field.wide{flex-basis:100%}
 .field b{display:block;font-family:var(--form);font-weight:500;font-size:.82rem;text-transform:uppercase;letter-spacing:.1em;color:var(--label)}
-.field span{display:block;overflow-wrap:anywhere}
-#dx{font-weight:700;font-size:1.45rem;line-height:1.2;text-wrap:balance;padding-right:5.5rem}
-.stamp{position:absolute;top:44px;right:10px;font-family:var(--form);font-weight:700;font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;color:var(--stamp);border:3px solid var(--stamp);border-radius:6px;padding:2px 8px;transform:rotate(9deg);opacity:.82;pointer-events:none}
+.field span{display:block;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+#dx{font-weight:700;font-size:1.3rem;line-height:1.2}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.stamp{flex:none;font-family:var(--form);font-weight:700;font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;color:var(--stamp);border:3px solid var(--stamp);border-radius:6px;padding:2px 8px;transform:rotate(-6deg);opacity:.82}
 .stamp.thump{animation:thump .28s ease-out}
-@keyframes thump{from{transform:rotate(9deg) scale(2.2);opacity:0}to{transform:rotate(9deg) scale(1);opacity:.82}}
-.sig{font-style:italic;text-align:right;margin:0}
+@keyframes thump{from{transform:rotate(-6deg) scale(2.2);opacity:0}to{transform:rotate(-6deg) scale(1);opacity:.82}}
+.sig{font-style:italic;text-align:right;margin:0;min-width:0}
 </style>
 <section class="slip" id="slip" aria-live="polite">
-  <div class="stamp" id="stamp">Diagnosed</div>
   <div class="row">
     <div class="field"><b>Ref</b><span id="ref">VT/0000</span></div>
     <div class="field"><b>Patient</b><span>The husband</span></div>
@@ -65,7 +65,7 @@ button:focus-visible{outline:3px solid var(--stamp);outline-offset:3px}
     <div class="field"><b>Prognosis</b><span id="prog">Depends who you ask</span></div>
   </div>
   <div class="row"><div class="field wide"><b>Treatment</b><span id="rx">Shake the phone, or tap the button below.</span></div></div>
-  <p class="sig" id="sig">Diagnosed by the wife, pending</p>
+  <div class="foot"><div class="stamp" id="stamp">Diagnosed</div><p class="sig" id="sig">By the wife, pending</p></div>
 </section>
 
 <style>
@@ -415,7 +415,7 @@ function diagnose(){
   $("sev").textContent = current.sev;
   $("prog").textContent = current.prog;
   $("rx").textContent = current.rx;
-  $("sig").textContent = "Diagnosed by the wife, " + pick(SIGN);
+  $("sig").textContent = "By the wife, " + pick(SIGN);
   $("go").textContent = "Another opinion";
   for (const [el,cls] of [[$("slip"),"shaking"],[$("stamp"),"thump"]]){
     el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
